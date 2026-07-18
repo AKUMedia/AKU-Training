@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AKU Training — обучение по Claude: собери продукт, который зарабатывает</title>
-<meta name="description" content="Собираю реальные продукты на Claude — один, без команды. Забери систему бесплатно и научись собирать своё.">
+<title>AKU Training — обучение по Claude: соберите продукт, который зарабатывает</title>
+<meta name="description" content="Профессия на Claude: собери реальный продукт и найди клиентов. 6 модулей, живой кейс, тарифы под любой темп. Забери систему бесплатно.">
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,11 +21,10 @@
   .display{font-family:'Manrope',sans-serif;}
   .mesh{position:fixed; inset:0; z-index:-1; pointer-events:none;
     background:
-      radial-gradient(55% 45% at 12% 4%, rgba(200,248,0,.14), transparent 60%),
-      radial-gradient(60% 55% at 88% 96%, rgba(200,248,0,.16), transparent 60%),
-      radial-gradient(50% 40% at 95% 8%, rgba(166,208,0,.06), transparent 55%),
+      radial-gradient(55% 45% at 12% 3%, rgba(200,248,0,.14), transparent 60%),
+      radial-gradient(60% 55% at 88% 60%, rgba(200,248,0,.10), transparent 60%),
+      radial-gradient(50% 45% at 6% 96%, rgba(166,208,0,.08), transparent 60%),
       var(--bg);}
-  .mesh::after{content:""; position:absolute; inset:0; background:radial-gradient(circle at 50% 40%, transparent 55%, rgba(0,0,0,.45));}
   .glass{background:var(--glass); border:1px solid var(--glass-line); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border-radius:20px;}
   .glass-sm{background:var(--glass); border:1px solid var(--glass-line); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px); border-radius:14px;}
   .kicker{font-family:'Manrope',sans-serif; letter-spacing:.2em; text-transform:uppercase; font-size:12px; color:var(--lime); font-weight:700;}
@@ -40,8 +39,17 @@
   .cur-btn{font-family:'Manrope',sans-serif; font-weight:700; border-radius:999px; color:var(--muted); transition:.15s;}
   .cur-btn.active{background:var(--lime); color:#0B0D06;}
   .logo-chip{background:var(--lime); color:#0B0D06; font-family:'Manrope',sans-serif; font-weight:800; border-radius:9px;}
+  .num{font-family:'Manrope',sans-serif; font-weight:800; color:var(--lime);}
   .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
   .reveal.in{opacity:1; transform:none;}
+  details{border:1px solid var(--glass-line); border-radius:14px; background:var(--glass); overflow:hidden;}
+  details summary{cursor:pointer; list-style:none; padding:18px 22px; font-family:'Manrope',sans-serif; font-weight:600; display:flex; justify-content:space-between; align-items:center; gap:16px;}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:'+'; color:var(--lime); font-size:22px; line-height:1}
+  details[open] summary::after{content:'–'}
+  details .a{padding:0 22px 20px; color:var(--muted); line-height:1.5}
+  .nav-link{color:var(--muted); font-size:14px}
+  .nav-link:hover{color:var(--lime)}
   @media (prefers-reduced-motion:reduce){.reveal{opacity:1; transform:none; transition:none} html{scroll-behavior:auto}}
   a{text-decoration:none}
 </style>
@@ -50,18 +58,24 @@
 <div class="mesh"></div>
 
 <!-- NAV -->
-<nav class="fixed top-0 inset-x-0 z-50">
-  <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between">
+<nav class="fixed top-0 inset-x-0 z-50" style="backdrop-filter:blur(10px); background:rgba(12,13,11,.55)">
+  <div class="max-w-6xl mx-auto px-5 py-3.5 flex items-center justify-between">
     <div class="flex items-center gap-2.5">
       <span class="logo-chip px-2 py-1 text-sm">AKU</span>
       <span class="display font-bold text-[15px]">Training</span>
     </div>
-    <a href="#bot" class="btn btn-ghost text-sm px-4 py-2">В бот →</a>
+    <div class="hidden md:flex items-center gap-7">
+      <a href="#whom" class="nav-link">Кому</a>
+      <a href="#program" class="nav-link">Программа</a>
+      <a href="#tariffs" class="nav-link">Тарифы</a>
+      <a href="#faq" class="nav-link">Вопросы</a>
+    </div>
+    <a href="#bot" class="btn btn-primary text-sm px-4 py-2">В бот →</a>
   </div>
 </nav>
 
 <!-- HERO -->
-<header class="max-w-6xl mx-auto px-5 pt-36 pb-20 md:pt-44 md:pb-28">
+<header class="max-w-6xl mx-auto px-5 pt-36 pb-20 md:pt-44 md:pb-24">
   <p class="kicker mb-6 reveal">Обучение по Claude · без воды</p>
   <h1 class="display font-extrabold leading-[1.0] tracking-tight reveal" style="font-size:clamp(2.3rem,6.6vw,4.8rem)">
     Собираю продукты<br>на <span style="color:var(--lime)">Claude</span> — один,<br>без команды.
@@ -71,7 +85,7 @@
   </p>
   <div class="mt-9 flex flex-wrap gap-3 reveal">
     <a href="#bot" class="btn btn-primary px-6 py-3.5 text-[15px]">Забрать систему бесплатно</a>
-    <a href="#case" class="btn btn-ghost px-6 py-3.5 text-[15px]">Смотреть кейс</a>
+    <a href="#program" class="btn btn-ghost px-6 py-3.5 text-[15px]">Смотреть программу</a>
   </div>
   <div class="mt-12 flex flex-wrap gap-3 reveal">
     <div class="glass-sm px-5 py-3"><span class="display font-extrabold text-xl">2 недели</span><span class="block text-xs mt-0.5" style="color:var(--muted)">от идеи до запуска</span></div>
@@ -81,38 +95,59 @@
 </header>
 
 <!-- CASE -->
-<section id="case" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+<section class="max-w-6xl mx-auto px-5 py-16 md:py-20">
   <p class="kicker mb-4 reveal">Живой кейс</p>
   <h2 class="display font-extrabold tracking-tight reveal" style="font-size:clamp(1.7rem,4.3vw,2.9rem)">
     AKU Jobs Hub — маркетплейс фриланса,<br class="hidden md:block"> собранный на Claude за 2 недели
   </h2>
   <div class="grid md:grid-cols-3 gap-5 mt-10">
-    <div class="glass p-7 reveal card-hover">
-      <div class="display font-bold text-lg mb-2">Идея нового уровня</div>
-      <p class="text-sm leading-relaxed" style="color:var(--muted)">Площадка без регистрации: авторизация сразу через Telegram-аккаунт. Аналога в Telegram я не находил.</p>
-    </div>
-    <div class="glass p-7 reveal card-hover">
-      <div class="display font-bold text-lg mb-2">Claude вместо команды</div>
-      <p class="text-sm leading-relaxed" style="color:var(--muted)">Аналитика, бэкенд, фронт — роли, которые обычно тянут пятеро. Один диалог, а не месяцы согласований.</p>
-    </div>
-    <div class="glass p-7 reveal card-hover">
-      <div class="display font-bold text-lg mb-2">Честные грабли</div>
-      <p class="text-sm leading-relaxed" style="color:var(--muted)">Переезд сервера из-за блокировок Telegram, схема БД, безопасность. Показываю инженерную реальность, а не глянец.</p>
-    </div>
-  </div>
-  <div class="glass p-6 md:p-7 mt-5 reveal flex flex-wrap items-center gap-x-8 gap-y-3">
-    <div><span class="display font-extrabold text-2xl">2 недели</span><span class="block text-xs" style="color:var(--muted)">в свободном темпе</span></div>
-    <div><span class="display font-extrabold text-2xl">Работает</span><span class="block text-xs" style="color:var(--muted)">живой продукт, не прототип</span></div>
-    <div><span class="display font-extrabold text-2xl" style="color:var(--lime)">$200/мес</span><span class="block text-xs" style="color:var(--muted)">реклама продана до выхода</span></div>
+    <div class="glass p-7 reveal card-hover"><div class="display font-bold text-lg mb-2">Идея нового уровня</div><p class="text-sm leading-relaxed" style="color:var(--muted)">Площадка без регистрации: авторизация сразу через Telegram-аккаунт. Аналога в Telegram я не находил.</p></div>
+    <div class="glass p-7 reveal card-hover"><div class="display font-bold text-lg mb-2">Claude вместо команды</div><p class="text-sm leading-relaxed" style="color:var(--muted)">Аналитика, бэкенд, фронт — роли, которые обычно тянут пятеро. Один диалог, а не месяцы согласований.</p></div>
+    <div class="glass p-7 reveal card-hover"><div class="display font-bold text-lg mb-2">Честные грабли</div><p class="text-sm leading-relaxed" style="color:var(--muted)">Переезд сервера из-за блокировок Telegram, схема БД, безопасность. Инженерная реальность, а не глянец.</p></div>
   </div>
 </section>
 
-<!-- PRODUCTS -->
-<section id="learn" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+<!-- WHOM -->
+<section id="whom" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+  <p class="kicker mb-4 reveal">Кому подойдёт</p>
+  <h2 class="display font-extrabold tracking-tight mb-10 reveal" style="font-size:clamp(1.7rem,4.3vw,2.9rem)">Обучение для тех,<br>кто хочет результат руками</h2>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="glass p-7 reveal card-hover"><div class="flex items-start gap-4"><span class="num text-2xl">01</span><div><div class="display font-bold text-lg mb-1">Предприниматель без разработчиков</div><p class="text-sm" style="color:var(--muted)">Есть бизнес или идея, но нет команды. Хотите собрать продукт сами.</p><p class="text-sm mt-2" style="color:var(--lime)">→ рабочий MVP + первые пользователи</p></div></div></div>
+    <div class="glass p-7 reveal card-hover"><div class="flex items-start gap-4"><span class="num text-2xl">02</span><div><div class="display font-bold text-lg mb-1">Фрилансер, который хочет дороже</div><p class="text-sm" style="color:var(--muted)">Умеете работать, но платят копейки за годы опыта.</p><p class="text-sm mt-2" style="color:var(--lime)">→ кейсы в портфолио + чек выше</p></div></div></div>
+    <div class="glass p-7 reveal card-hover"><div class="flex items-start gap-4"><span class="num text-2xl">03</span><div><div class="display font-bold text-lg mb-1">Наёмный, который хочет своё</div><p class="text-sm" style="color:var(--muted)">Работаете на кого-то, но мечтаете о своём продукте. Не знаете, с чего начать.</p><p class="text-sm mt-2" style="color:var(--lime)">→ рабочий MVP + первые оплаты</p></div></div></div>
+    <div class="glass p-7 reveal card-hover"><div class="flex items-start gap-4"><span class="num text-2xl">04</span><div><div class="display font-bold text-lg mb-1">Новичок с кашей в голове</div><p class="text-sm" style="color:var(--muted)">Неделями смотрите видео про нейросети — в голове каша, результата ноль.</p><p class="text-sm mt-2" style="color:var(--lime)">→ система вместо хаоса + проекты</p></div></div></div>
+  </div>
+  <div class="glass p-7 mt-5 reveal" style="border-color:rgba(255,255,255,.08)">
+    <div class="display font-bold text-lg mb-3">Не подойдёт, если:</div>
+    <div class="grid sm:grid-cols-3 gap-3 text-sm" style="color:var(--muted)">
+      <div>✗ Ищете «быстрые деньги» без усилий</div>
+      <div>✗ Нужен диплом, а не результат</div>
+      <div>✗ Не готовы уделять 2–4 часа в день практике</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAM -->
+<section id="program" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+  <p class="kicker mb-4 reveal">Программа</p>
+  <h2 class="display font-extrabold tracking-tight mb-3 reveal" style="font-size:clamp(1.7rem,4.3vw,2.9rem)">6 модулей — от первого промпта<br>до первых денег</h2>
+  <p class="mb-10 reveal max-w-xl" style="color:var(--muted)">Каждый модуль заканчивается конкретным результатом, а не просто видео.</p>
+  <div class="grid md:grid-cols-2 gap-5">
+    <div class="glass p-7 reveal card-hover"><span class="num text-xl">01</span><div class="display font-bold text-lg mt-2 mb-1">Фундамент: Claude как инструмент</div><p class="text-sm" style="color:var(--muted)">Промпт-фреймворк, Projects, Skills, Claude Code.</p><p class="text-sm mt-2" style="color:var(--lime)">→ настроенная AI-среда</p></div>
+    <div class="glass p-7 reveal card-hover"><span class="num text-xl">02</span><div class="display font-bold text-lg mt-2 mb-1">Мышление продукта</div><p class="text-sm" style="color:var(--muted)">Что и кому собирать, выбор ниши, MVP-мышление.</p><p class="text-sm mt-2" style="color:var(--lime)">→ выбрана ниша + план продукта</p></div>
+    <div class="glass p-7 reveal card-hover"><span class="num text-xl">03</span><div class="display font-bold text-lg mt-2 mb-1">Первый продукт</div><p class="text-sm" style="color:var(--muted)">Архитектура, прототип, Git, деплой, отладка.</p><p class="text-sm mt-2" style="color:var(--lime)">→ рабочий продукт по ссылке</p></div>
+    <div class="glass p-7 reveal card-hover"><span class="num text-xl">04</span><div class="display font-bold text-lg mt-2 mb-1">Автоматизации и агенты под бизнес</div><p class="text-sm" style="color:var(--muted)">Формы, документы, рутина. Интеграции: Telegram, Make/n8n, MCP.</p><p class="text-sm mt-2" style="color:var(--lime)">→ автоматизация, которую можно продать</p></div>
+    <div class="glass p-7 reveal card-hover"><span class="num text-xl">05</span><div class="display font-bold text-lg mt-2 mb-1">Деньги: как зарабатывать</div><p class="text-sm" style="color:var(--muted)">Найти клиента, ТЗ, цена, кейс. Три трека дохода.</p><p class="text-sm mt-2" style="color:var(--lime)">→ первый доход или кейс</p></div>
+    <div class="glass p-7 reveal card-hover"><span class="num text-xl">06</span><div class="display font-bold text-lg mt-2 mb-1">Трафик без бюджета</div><p class="text-sm" style="color:var(--muted)">Threads-комменты, канал, воронка через бота.</p><p class="text-sm mt-2" style="color:var(--lime)">→ система привлечения клиентов</p></div>
+  </div>
+</section>
+
+<!-- TARIFFS -->
+<section id="tariffs" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
   <div class="flex flex-wrap items-end justify-between gap-6 mb-10">
     <div class="reveal">
-      <p class="kicker mb-4">Что забрать</p>
-      <h2 class="display font-extrabold tracking-tight" style="font-size:clamp(1.7rem,4.3vw,2.9rem)">От бесплатного входа<br>до своей профессии</h2>
+      <p class="kicker mb-4">Тарифы</p>
+      <h2 class="display font-extrabold tracking-tight" style="font-size:clamp(1.7rem,4.3vw,2.9rem)">Выберите свой формат</h2>
     </div>
     <div class="cur-pill flex p-1 reveal">
       <button class="cur-btn active px-4 py-2 text-sm" data-cur="rub">₽</button>
@@ -120,52 +155,78 @@
       <button class="cur-btn px-4 py-2 text-sm" data-cur="kzt">₸</button>
     </div>
   </div>
-
-  <div class="grid md:grid-cols-3 gap-5">
-    <div class="glass p-7 reveal card-hover flex flex-col">
-      <div class="kicker mb-3">Бесплатно</div>
-      <div class="display font-bold text-xl mb-1">Гайд «Claude с нуля»</div>
-      <p class="text-sm mb-6 flex-1" style="color:var(--muted)">Система промптов и база, с которой начинается любой мой проект. Вход в тему.</p>
-      <div class="display font-extrabold text-3xl mb-5">0 ₽</div>
-      <a href="#bot" class="btn btn-ghost text-center py-3">Забрать в боте</a>
-    </div>
-    <div class="glass p-7 reveal card-hover flex flex-col" style="border-color:rgba(200,248,0,.55); box-shadow:0 0 55px rgba(200,248,0,.12)">
-      <div class="kicker mb-3">Основное · профессия</div>
-      <div class="display font-bold text-xl mb-1">AI-автоматизатор на Claude</div>
-      <p class="text-sm mb-6 flex-1" style="color:var(--muted)">Собираете реальный продукт на Claude и учитесь находить клиентов. Путь, а не набор уроков.</p>
-      <div class="display font-extrabold text-3xl mb-5"><span data-price="core">29 900 ₽</span></div>
-      <a href="#bot" class="btn btn-primary text-center py-3">Хочу профессию</a>
-    </div>
-    <div class="glass p-7 reveal card-hover flex flex-col">
+  <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-4">
+    <!-- tripwire -->
+    <div class="glass p-6 reveal card-hover flex flex-col">
       <div class="kicker mb-3">Быстрый старт</div>
-      <div class="display font-bold text-xl mb-1">Claude-старт</div>
-      <p class="text-sm mb-6 flex-1" style="color:var(--muted)">Система промптов, шаблоны и мини-разбор. Первый практический шаг за небольшие деньги.</p>
-      <div class="display font-extrabold text-3xl mb-5"><span data-price="tripwire">2 490 ₽</span></div>
-      <a href="#bot" class="btn btn-ghost text-center py-3">Взять старт</a>
+      <div class="display font-bold text-lg mb-1">Claude-старт</div>
+      <div class="display font-extrabold text-2xl mb-4"><span data-price="tripwire">2 490 ₽</span></div>
+      <ul class="text-sm space-y-2 flex-1" style="color:var(--muted)">
+        <li>• Система промптов</li><li>• Готовые шаблоны</li><li>• Мини-разбор</li><li>• Доступ бессрочно</li>
+      </ul>
+      <a href="#bot" class="btn btn-ghost text-center py-2.5 mt-5">Взять старт</a>
+    </div>
+    <!-- self -->
+    <div class="glass p-6 reveal card-hover flex flex-col">
+      <div class="kicker mb-3">Сам</div>
+      <div class="display font-bold text-lg mb-1">Самостоятельный</div>
+      <div class="display font-extrabold text-2xl mb-4"><span data-price="self">19 900 ₽</span></div>
+      <ul class="text-sm space-y-2 flex-1" style="color:var(--muted)">
+        <li>• Все 6 модулей в записи</li><li>• Все шаблоны и промпты</li><li>• Доступ 3 месяца</li><li style="color:var(--faint)">✗ без проверки и чата</li>
+      </ul>
+      <a href="#bot" class="btn btn-ghost text-center py-2.5 mt-5">Выбрать</a>
+    </div>
+    <!-- review (popular) -->
+    <div class="glass p-6 reveal card-hover flex flex-col" style="border-color:rgba(200,248,0,.6); box-shadow:0 0 55px rgba(200,248,0,.14)">
+      <div class="kicker mb-3" style="color:var(--lime)">★ Популярный</div>
+      <div class="display font-bold text-lg mb-1">С разбором</div>
+      <div class="display font-extrabold text-2xl mb-4"><span data-price="review">34 900 ₽</span></div>
+      <ul class="text-sm space-y-2 flex-1" style="color:var(--muted)">
+        <li>• Всё из «Самостоятельного»</li><li>• Закрытое сообщество</li><li>• Проверка домашек</li><li>• Личный разбор проекта</li><li>• Доступ 4 месяца</li>
+      </ul>
+      <a href="#bot" class="btn btn-primary text-center py-2.5 mt-5">Выбрать</a>
+    </div>
+    <!-- premium -->
+    <div class="glass p-6 reveal card-hover flex flex-col">
+      <div class="kicker mb-3">Под ключ</div>
+      <div class="display font-bold text-lg mb-1">С тобой лично</div>
+      <div class="display font-extrabold text-2xl mb-4">индивидуально</div>
+      <ul class="text-sm space-y-2 flex-1" style="color:var(--muted)">
+        <li>• Всё из «С разбором»</li><li>• Персональная работа</li><li>• Собираем твой продукт вместе</li><li>• Доступ 6 месяцев</li>
+      </ul>
+      <a href="https://t.me/akumediamgr" class="btn btn-ghost text-center py-2.5 mt-5">Обсудить</a>
     </div>
   </div>
+  <p class="text-center text-sm mt-6 reveal" style="color:var(--faint)">Оплата в боте: ₽ (СБП / ЮMoney / карта), крипта, тенге</p>
+</section>
 
-  <div class="glass p-7 mt-5 reveal flex flex-col md:flex-row md:items-center gap-5 justify-between">
-    <div>
-      <div class="display font-bold text-xl mb-1">Не хотите учиться — сделаем под ключ</div>
-      <p class="text-sm" style="color:var(--muted)">AKU Automation соберёт агента или автоматизацию под вашу задачу. Цена индивидуальная.</p>
-    </div>
-    <a href="https://t.me/akumediamgr" class="btn btn-ghost px-6 py-3 whitespace-nowrap text-center">Написать менеджеру</a>
+<!-- REVIEWS (заполнить реальными отзывами) -->
+<section class="max-w-6xl mx-auto px-5 py-16 md:py-20">
+  <p class="kicker mb-4 reveal">Отзывы</p>
+  <h2 class="display font-extrabold tracking-tight mb-10 reveal" style="font-size:clamp(1.7rem,4.3vw,2.9rem)">Что говорят те, кто прошёл гайд</h2>
+  <!-- TODO: заменить на реальные отзывы читателей гайда. Ниже — плейсхолдеры, НЕ публиковать как есть. -->
+  <div class="grid md:grid-cols-3 gap-5">
+    <div class="glass p-6 reveal"><p class="text-sm" style="color:var(--muted)">«Место для реального отзыва — заменить.»</p><div class="display font-bold text-sm mt-4">Имя · род занятий</div></div>
+    <div class="glass p-6 reveal"><p class="text-sm" style="color:var(--muted)">«Место для реального отзыва — заменить.»</p><div class="display font-bold text-sm mt-4">Имя · род занятий</div></div>
+    <div class="glass p-6 reveal"><p class="text-sm" style="color:var(--muted)">«Место для реального отзыва — заменить.»</p><div class="display font-bold text-sm mt-4">Имя · род занятий</div></div>
   </div>
 </section>
 
-<!-- FOR WHOM -->
-<section class="max-w-6xl mx-auto px-5 py-16 md:py-24">
-  <p class="kicker mb-4 reveal">Кому это</p>
-  <div class="grid md:grid-cols-2 gap-5">
-    <div class="glass p-8 reveal card-hover">
-      <div class="display font-extrabold text-2xl mb-3">🚀 Хотите собирать сами</div>
-      <p style="color:var(--muted)">Новичок вы или уже что-то делали — неважно. Claude закрывает команду, а я показываю, как правильно ставить ему задачу, чтобы на выходе был продукт, а не игрушка.</p>
-    </div>
-    <div class="glass p-8 reveal card-hover">
-      <div class="display font-extrabold text-2xl mb-3">🛠 Хотите готовое решение</div>
-      <p style="color:var(--muted)">Нужна автоматизация под бизнес — например, агент, который заполняет формы и документы. Соберём под ключ в AKU Automation.</p>
-    </div>
+<!-- FAQ -->
+<section id="faq" class="max-w-6xl mx-auto px-5 py-16 md:py-24">
+  <p class="kicker mb-4 reveal">Вопросы</p>
+  <h2 class="display font-extrabold tracking-tight mb-10 reveal" style="font-size:clamp(1.7rem,4.3vw,2.9rem)">Частые вопросы</h2>
+  <div class="space-y-3 max-w-3xl reveal">
+    <details><summary>Я не программист. Мне подойдёт?</summary><div class="a">Да. Курс для тех, кто хочет собирать продукты с помощью нейросетей, даже если раньше не работал с кодом. Я показываю, как правильно ставить задачу Claude — этого достаточно.</div></details>
+    <details><summary>Зачем курс, если есть бесплатный гайд?</summary><div class="a">Гайд — это база и отдельные приёмы. Курс даёт систему: что делать, в каком порядке и как не потеряться. Плюс разбор, сообщество и путь до первых денег.</div></details>
+    <details><summary>Какая подписка Claude нужна?</summary><div class="a">Для старта достаточно Claude Pro — хватит, чтобы проходить курс и собирать первые проекты.</div></details>
+    <details><summary>А если я из России или СНГ?</summary><div class="a">Оплата идёт прямо в боте: рубли (СБП, ЮMoney, карта), крипта, тенге. Внутри курса есть рабочие пути оплаты и доступа из СНГ.</div></details>
+    <details><summary>Сколько времени нужно в день?</summary><div class="a">В среднем 2–3 часа. Этого хватает, чтобы проходить материал и всё пробовать на практике без перегруза.</div></details>
+    <details><summary>Чем «Самостоятельный» отличается от «С разбором»?</summary><div class="a">В «Самостоятельном» проходишь сам, без проверки домашек и чата, доступ 3 месяца. В «С разбором» — обратная связь, закрытое сообщество, разбор твоей работы и доступ 4 месяца.</div></details>
+    <details><summary>Какой тариф выбрать?</summary><div class="a">Идёшь сам и не бросаешь — «Самостоятельный». Нужна обратная связь и контроль — «С разбором». Нужен результат руками и личное погружение — «С тобой лично».</div></details>
+    <details><summary>На нейросетях правда можно собрать что-то серьёзное?</summary><div class="a">Да. Мой Jobs Hub — рабочий маркетплейс, собранный на Claude за 2 недели одним человеком. Это не эксперимент, а живой продукт.</div></details>
+    <details><summary>А если не получится?</summary><div class="a">На тарифе с разбором есть поддержка и сообщество — ты не остаёшься один в момент, где обычно всё бросают. Можно задать вопрос и быстрее разобраться.</div></details>
+    <details><summary>Можно перейти на тариф выше?</summary><div class="a">Да. Если по ходу поймёшь, что нужна поддержка и разбор — доплатишь разницу и перейдёшь.</div></details>
   </div>
 </section>
 
@@ -173,12 +234,8 @@
 <section id="bot" class="max-w-6xl mx-auto px-5 py-20 md:py-28">
   <div class="glass p-10 md:p-16 text-center reveal" style="box-shadow:0 0 80px rgba(200,248,0,.14)">
     <p class="kicker mb-5">Старт здесь</p>
-    <h2 class="display font-extrabold tracking-tight mb-4" style="font-size:clamp(2rem,5vw,3.4rem)">
-      Заберите систему<br>и начните собирать
-    </h2>
-    <p class="max-w-md mx-auto mb-9 text-lg" style="color:var(--muted)">
-      Всё живёт в Telegram-боте: бесплатные материалы, обучение и оплата. Один клик — и вы внутри воронки, которую сейчас проходите.
-    </p>
+    <h2 class="display font-extrabold tracking-tight mb-4" style="font-size:clamp(2rem,5vw,3.4rem)">Заберите систему<br>и начните собирать</h2>
+    <p class="max-w-md mx-auto mb-9 text-lg" style="color:var(--muted)">Всё живёт в Telegram-боте: бесплатные материалы, обучение и оплата. Один клик — и вы внутри воронки, которую сейчас проходите.</p>
     <a href="https://t.me/AKUTraining_bot" class="btn btn-primary px-8 py-4 text-lg">Открыть бота →</a>
     <p class="mt-6 text-sm" style="color:var(--faint)">Один человек · один продукт · один инструмент</p>
   </div>
@@ -198,8 +255,9 @@
 
 <script>
   const PRICES = {
-    tripwire: { rub:'2 490 ₽', usd:'$29',  kzt:'14 900 ₸' },
-    core:     { rub:'29 900 ₽', usd:'$330', kzt:'165 000 ₸' },
+    tripwire: { rub:'2 490 ₽',  usd:'$29',  kzt:'14 900 ₸' },
+    self:     { rub:'19 900 ₽', usd:'$220', kzt:'110 000 ₸' },
+    review:   { rub:'34 900 ₽', usd:'$380', kzt:'190 000 ₸' },
   };
   const curBtns = document.querySelectorAll('.cur-btn');
   function setCur(cur){
@@ -207,7 +265,7 @@
     curBtns.forEach(b=>b.classList.toggle('active', b.dataset.cur===cur));
   }
   curBtns.forEach(b=>b.addEventListener('click',()=>setCur(b.dataset.cur)));
-  const io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.12});
+  const io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>

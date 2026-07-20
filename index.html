@@ -170,7 +170,7 @@
     <div class="glass p-6 reveal card-hover flex flex-col">
       <div class="kicker mb-3">Сам</div>
       <div class="display font-bold text-lg mb-1">Самостоятельный</div>
-      <div class="display font-extrabold text-2xl mb-4"><span data-price="self">19 900 ₽</span></div>
+      <div class="mb-4"><span class="line-through opacity-40 text-base mr-1" data-reg="self">19 900 ₽</span> <span class="display font-extrabold text-2xl" data-price="self">14 900 ₽</span></div>
       <ul class="text-sm space-y-2 flex-1" style="color:var(--muted)">
         <li>• Все 6 модулей в записи</li><li>• Все шаблоны и промпты</li><li>• Доступ 3 месяца</li><li style="color:var(--faint)">✗ без проверки и чата</li>
       </ul>
@@ -180,7 +180,7 @@
     <div class="glass p-6 reveal card-hover flex flex-col" style="border-color:rgba(200,248,0,.6); box-shadow:0 0 55px rgba(200,248,0,.14)">
       <div class="kicker mb-3" style="color:var(--lime)">★ Популярный</div>
       <div class="display font-bold text-lg mb-1">С разбором</div>
-      <div class="display font-extrabold text-2xl mb-4"><span data-price="review">34 900 ₽</span></div>
+      <div class="mb-4"><span class="line-through opacity-40 text-base mr-1" data-reg="review">34 900 ₽</span> <span class="display font-extrabold text-2xl" data-price="review">27 900 ₽</span></div>
       <ul class="text-sm space-y-2 flex-1" style="color:var(--muted)">
         <li>• Всё из «Самостоятельного»</li><li>• Закрытое сообщество</li><li>• Проверка домашек</li><li>• Личный разбор проекта</li><li>• Доступ 4 месяца</li>
       </ul>
@@ -197,7 +197,8 @@
       <a href="https://t.me/akumediamgr" class="btn btn-ghost text-center py-2.5 mt-5">Обсудить</a>
     </div>
   </div>
-  <p class="text-center text-sm mt-6 reveal" style="color:var(--faint)">Оплата в боте: ₽ (СБП / ЮMoney / карта), крипта, тенге</p>
+  <p class="text-center text-sm mt-6 reveal" style="color:var(--lime)">🎟 Оставьте отзыв о бесплатном гайде — дополнительно −15% на любой тариф</p>
+  <p class="text-center text-xs mt-2 reveal" style="color:var(--faint)">Цена первой волны действует на предзаписи · оплата в боте</p>
 </section>
 
 <!-- REVIEWS (заполнить реальными отзывами) -->
@@ -256,12 +257,17 @@
 <script>
   const PRICES = {
     tripwire: { rub:'2 490 ₽',  usd:'$29',  kzt:'14 900 ₸' },
-    self:     { rub:'19 900 ₽', usd:'$220', kzt:'110 000 ₸' },
-    review:   { rub:'34 900 ₽', usd:'$380', kzt:'190 000 ₸' },
+    self:     { rub:'14 900 ₽', usd:'$165', kzt:'82 000 ₸' },
+    review:   { rub:'27 900 ₽', usd:'$305', kzt:'155 000 ₸' },
+  };
+  const REG = {
+    self:   { rub:'19 900 ₽', usd:'$220', kzt:'110 000 ₸' },
+    review: { rub:'34 900 ₽', usd:'$380', kzt:'190 000 ₸' },
   };
   const curBtns = document.querySelectorAll('.cur-btn');
   function setCur(cur){
     document.querySelectorAll('[data-price]').forEach(el=>{ el.textContent = PRICES[el.dataset.price][cur]; });
+    document.querySelectorAll('[data-reg]').forEach(el=>{ el.textContent = REG[el.dataset.reg][cur]; });
     curBtns.forEach(b=>b.classList.toggle('active', b.dataset.cur===cur));
   }
   curBtns.forEach(b=>b.addEventListener('click',()=>setCur(b.dataset.cur)));

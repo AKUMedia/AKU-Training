@@ -87,6 +87,15 @@
     <a href="#bot" class="btn btn-primary px-6 py-3.5 text-[15px]">Забрать систему бесплатно</a>
     <a href="#program" class="btn btn-ghost px-6 py-3.5 text-[15px]">Смотреть программу</a>
   </div>
+  <div class="mt-10 reveal">
+    <p class="text-sm mb-3" style="color:var(--muted)">⏳ До старта обучения:</p>
+    <div id="countdown" class="flex gap-3">
+      <div class="glass-sm px-5 py-3 text-center"><span class="display font-extrabold text-2xl" id="cd-d" style="color:var(--lime)">—</span><span class="block text-xs mt-0.5" style="color:var(--muted)">дней</span></div>
+      <div class="glass-sm px-5 py-3 text-center"><span class="display font-extrabold text-2xl" id="cd-h" style="color:var(--lime)">—</span><span class="block text-xs mt-0.5" style="color:var(--muted)">часов</span></div>
+      <div class="glass-sm px-5 py-3 text-center"><span class="display font-extrabold text-2xl" id="cd-m" style="color:var(--lime)">—</span><span class="block text-xs mt-0.5" style="color:var(--muted)">минут</span></div>
+      <div class="glass-sm px-5 py-3 text-center"><span class="display font-extrabold text-2xl" id="cd-s" style="color:var(--lime)">—</span><span class="block text-xs mt-0.5" style="color:var(--muted)">секунд</span></div>
+    </div>
+  </div>
   <div class="mt-12 flex flex-wrap gap-3 reveal">
     <div class="glass-sm px-5 py-3"><span class="display font-extrabold text-xl">2 недели</span><span class="block text-xs mt-0.5" style="color:var(--muted)">от идеи до запуска</span></div>
     <div class="glass-sm px-5 py-3"><span class="display font-extrabold text-xl" style="color:var(--lime)">$200/мес</span><span class="block text-xs mt-0.5" style="color:var(--muted)">продал рекламу до запуска</span></div>
@@ -238,12 +247,12 @@
 <!-- CTA / FINAL -->
 <section id="bot" class="max-w-6xl mx-auto px-5 py-20 md:py-28">
   <div class="glass p-10 md:p-16 text-center reveal" style="box-shadow:0 0 90px rgba(200,248,0,.16)">
-    <span class="inline-block glass-sm px-4 py-1.5 mb-6 text-sm" style="color:var(--lime)">⏳ Предзапись до 14 августа · старт 15 августа</span>
+    <span class="inline-block glass-sm px-4 py-1.5 mb-6 text-sm" style="color:var(--lime)">⏳ Предзапись до 31 августа · старт 1 сентября</span>
     <h2 class="display font-extrabold tracking-tight mb-5" style="font-size:clamp(2rem,5vw,3.4rem)">
       Через год ты будешь либо<br>собирать продукты на <span style="color:var(--lime)">Claude</span>,<br>либо смотреть, как это делают другие
     </h2>
     <p class="max-w-xl mx-auto mb-9 text-lg" style="color:var(--muted)">
-      Сейчас — цена первой волны и возможность войти в профессию до старта. После 15 августа цена вырастет. Реши, на какой ты стороне.
+      Сейчас — цена первой волны и возможность войти в профессию до старта. После 1 сентября цена вырастет. Реши, на какой ты стороне.
     </p>
     <div class="flex flex-wrap gap-3 justify-center">
       <a href="#tariffs" class="btn btn-primary px-8 py-4 text-lg">Выбрать тариф →</a>
@@ -290,6 +299,20 @@
   curBtns.forEach(b=>b.addEventListener('click',()=>setCur(b.dataset.cur)));
   const io = new IntersectionObserver((es)=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.1});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // Countdown to course start (1 сентября 2026, МСК)
+  const CD_TARGET = new Date('2026-09-01T00:00:00+03:00').getTime();
+  function tickCountdown(){
+    const el=document.getElementById('cd-d'); if(!el) return;
+    let diff = CD_TARGET - Date.now(); if(diff<0) diff=0;
+    const d=Math.floor(diff/864e5), h=Math.floor(diff%864e5/36e5), m=Math.floor(diff%36e5/6e4), s=Math.floor(diff%6e4/1e3);
+    document.getElementById('cd-d').textContent=d;
+    document.getElementById('cd-h').textContent=String(h).padStart(2,'0');
+    document.getElementById('cd-m').textContent=String(m).padStart(2,'0');
+    document.getElementById('cd-s').textContent=String(s).padStart(2,'0');
+  }
+  tickCountdown(); setInterval(tickCountdown,1000);
+
 </script>
 </body>
 </html>
